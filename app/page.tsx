@@ -88,7 +88,7 @@ export default function Home() {
       <div className={styles['sticky-nav']}>
         <div className={styles.wrap}>
           <div className={styles.logo}>
-            <img src="/images/tichlabs.png" alt="Tich Labs" className={styles['brand-logo']} />
+            <img src="/quickjobs/images/tichlabs.png" alt="Tich Labs" className={styles['brand-logo']} />
           </div>
           <div className={styles['social-links']}>
             <a href="https://www.linkedin.com/in/naijeriatoweett/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -136,7 +136,7 @@ export default function Home() {
               <span className={styles['cta-note']}>Typical investment: $250–$400 · Limited to 3–5 products this fortnight</span>
             </div>
             <div className={styles['hero-image']}>
-              <img src="/images/Naijeria.JPG" alt="Tich - Product & UX Designer" />
+              <img src="/quickjobs/images/Naijeria.JPG" alt="Tich - Product & Devlopment Lead" />
             </div>
           </div>
         </div>
