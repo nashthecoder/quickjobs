@@ -84,10 +84,13 @@ export default function Home() {
           padding-top: 12px; padding-bottom: 12px;
         }
         .logo { font-size: 1.4rem; font-weight: 700; color: #690937; letter-spacing: -0.5px; display: flex; align-items: center; gap: 12px; }
+        .brand-logo {
+          height: 32px; width: auto;
+        }
         .founder-pic {
-          width: 36px; height: 36px; border-radius: 50%;
+          width: 48px; height: 48px; border-radius: 50%;
           object-fit: cover; border: 2px solid #fff;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+          box-shadow: 0 2px 12px rgba(0,0,0,0.2);
         }
         .social-links { display: flex; gap: 12px; margin-left: auto; margin-right: 16px; }
         .social-links a {
@@ -112,6 +115,18 @@ export default function Home() {
           border-radius: 0 0 40px 40px;
         }
         .hero .wrap { max-width: 960px; }
+        .hero-content { display: flex; gap: 40px; align-items: flex-start; }
+        .hero-text { flex: 1; }
+        .hero-image { flex-shrink: 0; }
+        .hero-image img {
+          width: 140px; height: 140px; border-radius: 20px;
+          object-fit: cover; border: 4px solid #fff;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+        @media (max-width: 640px) {
+          .hero-content { flex-direction: column-reverse; align-items: center; text-align: center; }
+          .hero-image img { width: 120px; height: 120px; }
+        }
         .pill {
           display: inline-block; background: #fff; border: 1px solid #e5e7eb;
           color: #690937; font-size: 0.9rem; font-weight: 600;
@@ -289,8 +304,7 @@ export default function Home() {
       <div className="sticky-nav">
         <div className="wrap">
           <div className="logo">
-            <img src="/images/Naijeria.JPG" alt="Founder" className="founder-pic" />
-            <span>Tich Labs</span>
+            <img src="/images/tichlabs.png" alt="Tich Labs" className="brand-logo" />
           </div>
           <div className="social-links">
             <a href="https://linkedin.com/in/nashthecoder" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -306,33 +320,40 @@ export default function Home() {
 
       <div className="hero">
         <div className="wrap">
-          <div className="pill">Open for 3–5 products · Next 2 weeks only</div>
-          <h1>
-            You built it. Users sign up.{' '}
-            <span className="highlight">Then nothing.</span>
-            <span className="action">Let&apos;s fix that.</span>
-          </h1>
-          <p className="sub">
-            I help early-stage founders figure out exactly where users drop off — and ship the fixes together in 3–5 days. Not a report. Real changes, real fast.
-          </p>
+          <div className="hero-content">
+            <div className="hero-text">
+              <div className="pill">Open for 3–5 products · Next 2 weeks only</div>
+              <h1>
+                You built it. Users sign up.{' '}
+                <span className="highlight">Then nothing.</span>
+                <span className="action">Let&apos;s fix that.</span>
+              </h1>
+              <p className="sub">
+                I help early-stage founders figure out exactly where users drop off — and ship the fixes together in 3–5 days. Not a report. Real changes, real fast.
+              </p>
 
-          <ul className="proof-list">
-            <li>
-              <span className="check">✓</span>
-              Built a rapid prototype for NairobiTalks with World Bank &amp; Nairobi County in 1.5 days — grounded in stakeholder interviews and solving user pain points
-            </li>
-            <li>
-              <span className="check">✓</span>
-              Product and UX lead at Njiapanda and AskRafikey — responsible for design, decisions, and direction across web and mobile
-            </li>
-            <li>
-              <span className="check">✓</span>
-              I work with early-stage products post-launch, where the gap between &ldquo;live&rdquo; and &ldquo;working&rdquo; is still wide open
-            </li>
-          </ul>
+              <ul className="proof-list">
+                <li>
+                  <span className="check">✓</span>
+                  Built a rapid prototype for NairobiTalks with World Bank &amp; Nairobi County in 1.5 days — grounded in stakeholder interviews and solving user pain points
+                </li>
+                <li>
+                  <span className="check">✓</span>
+                  Product and UX lead at Njiapanda and AskRafikey — responsible for design, decisions, and direction across web and mobile
+                </li>
+                <li>
+                  <span className="check">✓</span>
+                  I work with early-stage products post-launch, where the gap between &ldquo;live&rdquo; and &ldquo;working&rdquo; is still wide open
+                </li>
+              </ul>
 
-          <a href="#form" className="cta">Start your sprint →</a>
-          <span className="cta-note">Typical investment: $250–$400 · Limited to 3–5 products this fortnight</span>
+              <a href="#form" className="cta">Start your sprint →</a>
+              <span className="cta-note">Typical investment: $250–$400 · Limited to 3–5 products this fortnight</span>
+            </div>
+            <div className="hero-image">
+              <img src="/images/Naijeria.JPG" alt="Tich - Product & UX Designer" />
+            </div>
+          </div>
         </div>
       </div>
 
