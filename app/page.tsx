@@ -24,9 +24,9 @@ export default function Home() {
         company: formData.get('company'),
         traction: formData.get('traction'),
         challenge: formData.get('challenge'),
-        timeline: formData.get('timeline') || 'Not specified',
-        budget: formData.get('budget') || 'Not specified',
-        source: formData.get('source') || 'Unknown',
+        timeline: 'Not specified',
+        budget: 'Not specified',
+        source: 'QuickJobs Landing Page',
         timestamp: new Date().toLocaleString()
       };
 
@@ -129,18 +129,29 @@ export default function Home() {
 
         <section className="mb-20 animate-fadeInUp">
           <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-tight mb-5">
-            Product works. But users don&apos;t show up. Or leave.{' '}
-            <span className="bg-gradient-to-r from-[#690937] to-[#8b0f47] bg-clip-text text-transparent">Let&apos;s fix that.</span>
+            Your product works. But users don&apos;t show up — or don&apos;t stay.{' '}
+            <span className="bg-gradient-to-r from-[#690937] to-[#8b0f47] bg-clip-text text-transparent">
+              Let&apos;s fix that.
+            </span>
           </h1>
+
           <p className="text-lg text-gray-500 mb-8 leading-relaxed max-w-2xl">
-            Most early-stage products fail not because they&apos;re broken, but because the people using them never understand why they&apos;re valuable. I help you find where users get confused, stuck, or bored — then fix it.
+            Most early-stage products don&apos;t fail because they&apos;re broken.
+            <br />
+            They fail because users don&apos;t understand the value—or get stuck along the way.
+            <br /><br />
+            I help you find exactly where that happens—and fix it fast.
           </p>
 
-          <div className="space-y-3 mb-10">
+          <p className="text-sm font-semibold text-gray-700 mb-4">
+            I&apos;ve done this in real, messy environments:
+          </p>
+
+          <div className="space-y-3 mb-6">
             {[
               'Built NairobiTalks civic platform in 1.5 days with World Bank & Nairobi County',
-              'Designed for real constraints: 0.07% participation baseline → built swipe interface for low-literacy, low-bandwidth users',
-              'Lead product & UX across Njiapanda, AskRafikey, and Njiapanda — shipped across web, mobile, and exploring GovTech (no-code)'
+              'Designed for extreme constraints: 0.07% participation baseline → swipe interface for low-literacy, low-bandwidth users',
+              'Led product & UX across Njiapanda and AskRafikey — shipped across web & mobile'
             ].map((item, i) => (
               <div key={i} className="proof-item flex gap-3 items-start">
                 <div className="w-5 h-5 bg-[#2d7a3e] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -151,25 +162,39 @@ export default function Home() {
             ))}
           </div>
 
+          <p className="text-sm text-gray-500 mb-8 max-w-xl">
+            I&apos;ve worked with products at the 50–150 user stage—where traction is unclear and small changes make the biggest difference.
+          </p>
+
           <a
             href="#form"
             className="inline-flex items-center gap-2 px-8 py-4 bg-[#690937] text-white rounded text-base font-semibold hover:bg-[#7a0a42] transition-all hover:-translate-y-0.5 hover:shadow-xl"
           >
-            Start Your Sprint
+            Start Your 3–5 Day Sprint
             <span className="transition-transform group-hover:translate-x-1">→</span>
           </a>
+
+          <p className="mt-3 text-sm text-gray-500">
+            Limited to 3–5 teams over the next 2 weeks
+          </p>
         </section>
 
         <section className="bg-[#fafafa] rounded-[20px] p-10 md:p-14 mb-20 animate-fadeInUp-delay">
-          <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center">What You Get (3–5 Days)
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-center">
+            What You Get (3–5 Days)
             <span className="block w-16 h-1 bg-[#690937] mx-auto mt-3 rounded-full"></span>
           </h2>
+
+          <p className="text-center text-gray-600 mb-10 max-w-xl mx-auto">
+            This is not a report. You leave with clarity—and real fixes shipped.
+          </p>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Search, title: "Spot What's Broken", desc: 'I watch real users. Where do they get confused? Where do they drop off?' },
-              { icon: Lightbulb, title: 'Design Better Flows', desc: 'Sketch new interactions — starting from why users actually struggle, not guesses' },
-              { icon: Zap, title: 'Ship Fast', desc: "Build the fix immediately. We're not writing reports. We're shipping." },
-              { icon: TrendingUp, title: 'Measure Impact', desc: 'Track retention, engagement, or whatever metric matters to you before I leave' }
+              { icon: Search, title: "Spot What's Broken", desc: 'See exactly where users get confused or drop off' },
+              { icon: Lightbulb, title: 'Design Better Flows', desc: 'Fix UX based on real behaviour—not assumptions' },
+              { icon: Zap, title: 'Ship Fast', desc: "We implement improvements immediately" },
+              { icon: TrendingUp, title: 'Measure Impact', desc: 'Track what changes and what improves' }
             ].map((item, i) => {
               const Icon = item.icon;
               return (
@@ -187,9 +212,14 @@ export default function Home() {
 
         <section id="form" className="mb-16 animate-fadeInUp-delay">
           <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Let&apos;s diagnose what&apos;s wrong.</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Let&apos;s fix what&apos;s blocking your product.
+            </h2>
             <p className="text-lg text-gray-500 max-w-xl mx-auto">
-              Tell me about your product, where users are struggling, and what you&apos;re trying to fix. I&apos;ll work with you for 3–5 days.
+              Tell me where users are struggling. I&apos;ll help you diagnose and fix it in 3–5 days.
+            </p>
+            <p className="text-sm text-gray-500 mt-2">
+              Typical sprint range: $250–$400 depending on scope
             </p>
           </div>
 
@@ -200,7 +230,7 @@ export default function Home() {
           >
             {isSuccess && (
               <div className="mb-5 p-4 bg-green-50 rounded-lg border-l-4 border-[#2d7a3e] text-green-800 font-medium">
-                ✓ Got it! We&apos;ll reach out within 24 hours.
+                ✓ Got it! I&apos;ll reach out within 24 hours.
               </div>
             )}
 
@@ -214,8 +244,8 @@ export default function Home() {
               {[
                 { name: 'name', label: 'Your Name', type: 'text', placeholder: 'John Doe', required: true },
                 { name: 'email', label: 'Email Address', type: 'email', placeholder: 'john@example.com', required: true },
-                { name: 'company', label: "What's your product called?", type: 'text', placeholder: 'e.g., Notion API wrapper, AI email tool', required: true },
-                { name: 'traction', label: 'How many users do you have right now?', type: 'text', placeholder: 'e.g., 500 users, 50 beta testers, early idea stage', required: true }
+                { name: 'company', label: "What's your product called?", type: 'text', placeholder: 'e.g., SaaS tool, marketplace, mobile app', required: true },
+                { name: 'traction', label: 'How many users do you have right now?', type: 'text', placeholder: 'e.g., 50 users, 200 signups, early stage', required: true }
               ].map((field) => (
                 <div key={field.name}>
                   <label htmlFor={field.name} className="block text-sm font-bold text-gray-900 mb-2">
@@ -234,55 +264,16 @@ export default function Home() {
 
               <div>
                 <label htmlFor="challenge" className="block text-sm font-bold text-gray-900 mb-2">
-                  What&apos;s the main thing that feels broken or stuck? *
+                  What feels broken or stuck? *
                 </label>
                 <textarea
                   id="challenge"
                   name="challenge"
                   required
                   rows={4}
-                  placeholder="e.g., Users sign up but don't come back / Can't get past 10 users"
+                  placeholder="e.g., Users sign up but don&apos;t return, unclear onboarding, low engagement"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg text-base transition-all focus:outline-none focus:border-[#690937] focus:ring-2 focus:ring-[#690937]/20 resize-none bg-white"
                 />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="timeline" className="block text-sm font-bold text-gray-900 mb-2">When do you want to start?</label>
-                  <input
-                    id="timeline"
-                    type="date"
-                    name="timeline"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-base transition-all focus:outline-none focus:border-[#690937] focus:ring-2 focus:ring-[#690937]/20 bg-white"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="budget" className="block text-sm font-bold text-gray-900 mb-2">What&apos;s your budget?</label>
-                  <input
-                    id="budget"
-                    type="text"
-                    name="budget"
-                    placeholder="e.g., $2k-5k, flexible"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-base transition-all focus:outline-none focus:border-[#690937] focus:ring-2 focus:ring-[#690937]/20 bg-white"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="source" className="block text-sm font-bold text-gray-900 mb-2">How did you find out about this? *</label>
-                <select
-                  id="source"
-                  name="source"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg text-base transition-all focus:outline-none focus:border-[#690937] focus:ring-2 focus:ring-[#690937]/20 bg-white"
-                >
-                  <option value="">-- Select one --</option>
-                  <option value="LinkedIn">LinkedIn post</option>
-                  <option value="LinkedIn DM">LinkedIn DM</option>
-                  <option value="Email">Email</option>
-                  <option value="Referral">Friend / Referral</option>
-                  <option value="Other">Other</option>
-                </select>
               </div>
 
               <button
@@ -290,11 +281,11 @@ export default function Home() {
                 disabled={isSubmitting}
                 className="submit-btn w-full py-3.5 bg-[#690937] text-white rounded text-base font-semibold transition-all hover:bg-[#7a0a42] hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed mt-2"
               >
-                {isSubmitting ? 'Submitting...' : 'Apply for Sprint'}
+                {isSubmitting ? 'Submitting...' : 'Apply for a 3–5 Day Sprint'}
               </button>
 
               <p className="text-center text-sm text-gray-600 mt-2">
-                We respect your privacy. No spam, no BS.
+                Takes 2–3 minutes. No spam. No BS.
               </p>
             </div>
           </form>
