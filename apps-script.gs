@@ -70,7 +70,12 @@ function doPost(e) {
     sheet.autoResizeColumns(1, 9);
 
     // Send email notification
-    sendEmailNotification(data);
+    Logger.log('Incoming data: ' + JSON.stringify(data));
+    try {
+      sendEmailNotification(data);
+    } catch (e) {
+      Logger.log('sendEmailNotification failed: ' + e.toString());
+    }
 
     // Return success response
     return ContentService
@@ -89,71 +94,61 @@ function doPost(e) {
  * Send email notification when new submission received
  */
 function sendEmailNotification(data) {
-  const subject = `New Sprint Request: ${data.company}`;
-  
-  const htmlBody = `
-    <h2 style="color: #690937; margin-bottom: 20px;">New Product Traction Sprint Request</h2>
-    
-    <table style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif;">
-      <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 12px 0; font-weight: bold; color: #1e293b; width: 120px;">Name:</td>
-        <td style="padding: 12px 0; color: #475569;">${data.name}</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 12px 0; font-weight: bold; color: #1e293b;">Email:</td>
-        <td style="padding: 12px 0; color: #475569;">
-          <a href="mailto:${data.email}" style="color: #690937; text-decoration: none;">${data.email}</a>
-        </td>
-      </tr>
-      <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 12px 0; font-weight: bold; color: #1e293b;">Company:</td>
-        <td style="padding: 12px 0; color: #475569;">${data.company}</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 12px 0; font-weight: bold; color: #1e293b;">Traction:</td>
-        <td style="padding: 12px 0; color: #475569;">${data.traction}</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 12px 0; font-weight: bold; color: #1e293b; vertical-align: top;">What's Stuck:</td>
-        <td style="padding: 12px 0; color: #475569; white-space: pre-wrap;">${escapeHtml(data.challenge)}</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 12px 0; font-weight: bold; color: #1e293b;">Timeline:</td>
-        <td style="padding: 12px 0; color: #475569;">${data.timeline || 'Not specified'}</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 12px 0; font-weight: bold; color: #1e293b;">Budget:</td>
-        <td style="padding: 12px 0; color: #475569;">${data.budget || 'Not specified'}</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 12px 0; font-weight: bold; color: #1e293b;">Found via:</td>
-        <td style="padding: 12px 0; color: #690937; font-weight: bold;">${data.source || 'Unknown'}</td>
-      </tr>
-      <tr>
-        <td style="padding: 12px 0; font-weight: bold; color: #1e293b;">Submitted:</td>
-        <td style="padding: 12px 0; color: #475569;">${data.timestamp}</td>
-      </tr>
-    </table>
-
-    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;">
-    
-    <p style="font-size: 12px; color: #64748b;">
-      Submitted: ${data.timestamp}
-    </p>
-  `;
-
   try {
+    const recipient = EMAIL_RECIPIENT;
+    const replyToEmail = data.email && data.email.includes('@') 
+      ? data.email 
+      : recipient;
+
+    const subject = `New Sprint Request: ${data.company || 'Unknown Company'}`;
+
+    const plainText = `
+New Product Traction Sprint Request
+
+Name: ${data.name || 'N/A'}
+Email: ${data.email || 'N/A'}
+Company: ${data.company || 'N/A'}
+Traction: ${data.traction || 'N/A'}
+
+Challenge:
+${data.challenge || 'N/A'}
+
+Timeline: ${data.timeline || 'Not specified'}
+Budget: ${data.budget || 'Not specified'}
+Source: ${data.source || 'Unknown'}
+
+Submitted: ${data.timestamp || new Date().toLocaleString()}
+    `;
+
+    const htmlBody = `
+      <h2>New Product Traction Sprint Request</h2>
+      <p><strong>Name:</strong> ${data.name || 'N/A'}</p>
+      <p><strong>Email:</strong> ${data.email || 'N/A'}</p>
+      <p><strong>Company:</strong> ${data.company || 'N/A'}</p>
+      <p><strong>Traction:</strong> ${data.traction || 'N/A'}</p>
+      <p><strong>Challenge:</strong><br>${escapeHtml(data.challenge)}</p>
+      <p><strong>Timeline:</strong> ${data.timeline || 'Not specified'}</p>
+      <p><strong>Budget:</strong> ${data.budget || 'Not specified'}</p>
+      <p><strong>Source:</strong> ${data.source || 'Unknown'}</p>
+      <p><strong>Submitted:</strong> ${data.timestamp}</p>
+    `;
+
+    Logger.log('Attempting to send email...');
+
     GmailApp.sendEmail(
-      EMAIL_RECIPIENT,
+      recipient,
       subject,
-      `New submission from ${data.name} (${data.email})`,
+      plainText,
       {
         htmlBody: htmlBody,
-        replyTo: data.email
+        replyTo: replyToEmail
       }
     );
-  } catch (e) {
-    Logger.log('Email sending failed: ' + e);
+
+    Logger.log('Email sent successfully');
+
+  } catch (error) {
+    Logger.log('EMAIL ERROR: ' + error.toString());
   }
 }
 
