@@ -2,7 +2,7 @@
 const nextConfig = {
   output: 'export',
   distDir: 'out',
-  basePath: '/quickjobs',
+  basePath: process.env.NODE_ENV === 'production' ? '/quickjobs' : '',
   images: {
     unoptimized: true,
   },
