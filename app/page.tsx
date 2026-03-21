@@ -85,7 +85,7 @@ export default function Home() {
         }
         .logo { font-size: 1.4rem; font-weight: 700; color: #690937; letter-spacing: -0.5px; display: flex; align-items: center; gap: 12px; }
         .brand-logo {
-          height: 32px; width: auto;
+          height: 48px; width: auto;
         }
         .founder-pic {
           width: 48px; height: 48px; border-radius: 50%;
