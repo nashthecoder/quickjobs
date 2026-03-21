@@ -69,18 +69,18 @@ export default function Home() {
         .hero { margin-bottom: 80px; animation: fadeInUp 0.8s ease-out; }
         .pill {
           display: inline-block; background: #f9f9f9; border: 1px solid #e5e7eb;
-          color: #6b7280; font-size: 0.8rem;
-          padding: 4px 14px; border-radius: 99px; margin-bottom: 20px;
+          color: #6b7280; font-size: 1rem;
+          padding: 6px 16px; border-radius: 99px; margin-bottom: 20px;
         }
         .hero h1 {
-          font-size: clamp(2rem, 5vw, 3.5rem);
+          font-size: clamp(2.2rem, 5vw, 3.8rem);
           font-weight: 700; line-height: 1.15; margin-bottom: 20px;
         }
-        .sub { font-size: 1.05rem; color: #6b7280; max-width: 600px; margin-bottom: 32px; line-height: 1.7; }
+        .sub { font-size: 1.2rem; color: #6b7280; max-width: 600px; margin-bottom: 32px; line-height: 1.7; }
         .proof-list { list-style: none; margin-bottom: 32px; }
         .proof-list li {
           display: flex; gap: 12px; align-items: flex-start;
-          margin-bottom: 12px; font-size: 0.875rem; color: #6b7280; line-height: 1.5;
+          margin-bottom: 12px; font-size: 1.05rem; color: #6b7280; line-height: 1.5;
           opacity: 0;
         }
         .proof-list li:nth-child(1) { animation: slideIn 0.6s ease-out 0.2s forwards; }
@@ -100,13 +100,13 @@ export default function Home() {
           transition: background 0.2s, transform 0.2s, box-shadow 0.2s; margin-bottom: 12px;
         }
         .cta:hover { background: #7a0a42; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(105,9,55,0.3); }
-        .cta-note { font-size: 0.825rem; color: #9ca3af; display: block; margin-top: 10px; }
+        .cta-note { font-size: 1rem; color: #9ca3af; display: block; margin-top: 10px; }
         .section { margin-bottom: 56px; animation: fadeInUp 0.8s ease-out 0.3s both; }
         .section-label {
-          font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+          font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em;
           text-transform: uppercase; color: #9ca3af; margin-bottom: 6px;
         }
-        .section h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 20px; }
+        .section h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 20px; }
         .divider { border: none; border-top: 1px solid #f3f4f6; margin: 48px 0; }
         .steps { list-style: none; counter-reset: step; }
         .steps li {
@@ -120,33 +120,33 @@ export default function Home() {
           display: flex; align-items: center; justify-content: center;
           font-size: 0.8rem; font-weight: 600; color: #6b7280; margin-top: 2px;
         }
-        .steps li strong { display: block; font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
-        .steps li span { font-size: 0.875rem; color: #6b7280; line-height: 1.55; }
+        .steps li strong { display: block; font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+        .steps li span { font-size: 1.05rem; color: #6b7280; line-height: 1.55; }
         .who-list { list-style: none; }
         .who-list li {
           display: flex; gap: 12px; align-items: flex-start;
-          font-size: 0.875rem; color: #6b7280; margin-bottom: 10px; line-height: 1.5;
+          font-size: 1.05rem; color: #6b7280; margin-bottom: 10px; line-height: 1.5;
         }
         .proof-cards {
           display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;
         }
         @media (max-width: 480px) { .proof-cards { grid-template-columns: 1fr; } }
         .proof-card { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; }
-        .proof-card .metric { font-size: 2rem; font-weight: 700; color: #690937; margin-bottom: 6px; }
-        .proof-card .desc { font-size: 0.825rem; color: #6b7280; line-height: 1.5; }
+        .proof-card .metric { font-size: 2.2rem; font-weight: 700; color: #690937; margin-bottom: 6px; }
+        .proof-card .desc { font-size: 1rem; color: #6b7280; line-height: 1.5; }
         .quote {
           border-left: 3px solid #690937; padding: 16px 20px; background: #fafafa; border-radius: 0 8px 8px 0;
         }
-        .quote p { font-size: 0.9rem; color: #6b7280; line-height: 1.65; font-style: italic; }
-        .quote .attr { font-size: 0.775rem; color: #9ca3af; margin-top: 8px; font-style: normal; }
+        .quote p { font-size: 1.05rem; color: #6b7280; line-height: 1.65; font-style: italic; }
+        .quote .attr { font-size: 0.9rem; color: #9ca3af; margin-top: 8px; font-style: normal; }
         .form-section { margin-bottom: 64px; animation: fadeInUp 0.8s ease-out 0.3s both; }
         .form-header { text-align: center; margin-bottom: 32px; }
-        .form-header h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 12px; }
-        .form-header p { color: #6b7280; max-width: 440px; margin: 0 auto 6px; }
-        .form-header .price { font-size: 0.825rem; color: #9ca3af; }
+        .form-header h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; margin-bottom: 12px; }
+        .form-header p { color: #6b7280; max-width: 440px; margin: 0 auto 6px; font-size: 1.05rem; }
+        .form-header .price { font-size: 1rem; color: #9ca3af; }
         .scarcity {
           background: #fff8f0; border: 1px solid #f5c4b3; border-radius: 8px; padding: 12px 16px;
-          font-size: 0.825rem; color: #993c1d; margin-bottom: 24px; display: flex; gap: 8px; align-items: center;
+          font-size: 1rem; color: #993c1d; margin-bottom: 24px; display: flex; gap: 8px; align-items: center;
         }
         form {
           background: #fff; border-radius: 20px; border: 1px solid #e5e7eb;
@@ -155,7 +155,7 @@ export default function Home() {
         }
         @media (max-width: 640px) { form { padding: 24px; } }
         .field { margin-bottom: 20px; }
-        .field label { display: block; font-size: 0.85rem; font-weight: 700; color: #111; margin-bottom: 8px; }
+        .field label { display: block; font-size: 1rem; font-weight: 700; color: #111; margin-bottom: 8px; }
         .field input, .field textarea {
           width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px;
           font-size: 1rem; font-family: inherit;
@@ -173,7 +173,7 @@ export default function Home() {
         }
         .submit-btn:hover { background: #7a0a42; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(105,9,55,0.3); }
         .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        .form-note { text-align: center; font-size: 0.825rem; color: #9ca3af; margin-top: 12px; }
+        .form-note { text-align: center; font-size: 1rem; color: #9ca3af; margin-top: 12px; }
         footer {
           text-align: center; padding: 40px 20px;
           border-top: 1px solid #e5e7eb; margin-top: 64px;
@@ -198,7 +198,7 @@ export default function Home() {
           <ul className="proof-list">
             <li>
               <span className="check">✓</span>
-              Built a rapid prototype for NairobiTalks with World Bank &amp; Nairobi County in 1.5 days — grounded in stakeholder interviews and designed for low-literacy, low-bandwidth users
+              Built a rapid prototype for NairobiTalks with World Bank &amp; Nairobi County in 1.5 days — grounded in stakeholder interviews and and solving user pain points.
             </li>
             <li>
               <span className="check">✓</span>
