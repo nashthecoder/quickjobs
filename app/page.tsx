@@ -1,7 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './page.module.css';
+
+const today = new Date();
+const defaultDay = today.getDate().toString();
+const defaultMonth = (today.getMonth() + 1).toString();
+const defaultYear = today.getFullYear().toString();
 
 export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -299,6 +304,7 @@ export default function Home() {
                 <select 
                   name="day" 
                   className={styles['date-select']}
+                  defaultValue={defaultDay}
                   onFocus={() => handleInputFocus('timeline')}
                 >
                   <option value="">Day</option>
@@ -309,6 +315,7 @@ export default function Home() {
                 <select 
                   name="month" 
                   className={styles['date-select']}
+                  defaultValue={defaultMonth}
                   onFocus={() => handleInputFocus('timeline')}
                 >
                   <option value="">Month</option>
@@ -319,6 +326,7 @@ export default function Home() {
                 <select 
                   name="year" 
                   className={styles['date-select']}
+                  defaultValue={defaultYear}
                   onFocus={() => handleInputFocus('timeline')}
                 >
                   <option value="">Year</option>
