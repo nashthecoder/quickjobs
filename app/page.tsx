@@ -1,12 +1,20 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import styles from './page.module.css';
 
 const today = new Date();
-const defaultDay = today.getDate().toString();
-const defaultMonth = (today.getMonth() + 1).toString();
-const defaultYear = today.getFullYear().toString();
+const defaultDay = today.getDate();
+const defaultMonth = today.getMonth() + 1;
+const defaultYear = today.getFullYear();
+const days = Array.from({ length: 31 }, (_, i) => i + 1).filter(d => {
+  if (defaultMonth === today.getMonth() + 1 && defaultYear === today.getFullYear()) {
+    return d >= defaultDay;
+  }
+  return true;
+});
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const years = [2026, 2027, 2028];
 
 export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -304,34 +312,34 @@ export default function Home() {
                 <select 
                   name="day" 
                   className={styles['date-select']}
-                  defaultValue={defaultDay}
+                  defaultValue={defaultDay.toString()}
                   onFocus={() => handleInputFocus('timeline')}
                 >
                   <option value="">Day</option>
-                  {[...Array(31)].map((_, i) => (
-                    <option key={i+1} value={i+1}>{i+1}</option>
+                  {days.map(d => (
+                    <option key={d} value={d}>{d}</option>
                   ))}
                 </select>
                 <select 
                   name="month" 
                   className={styles['date-select']}
-                  defaultValue={defaultMonth}
+                  defaultValue={defaultMonth.toString()}
                   onFocus={() => handleInputFocus('timeline')}
                 >
                   <option value="">Month</option>
-                  {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m, i) => (
+                  {months.map((m, i) => (
                     <option key={m} value={i+1}>{m}</option>
                   ))}
                 </select>
                 <select 
                   name="year" 
                   className={styles['date-select']}
-                  defaultValue={defaultYear}
+                  defaultValue={defaultYear.toString()}
                   onFocus={() => handleInputFocus('timeline')}
                 >
                   <option value="">Year</option>
-                  {[...Array(5)].map((_, i) => (
-                    <option key={2026+i} value={2026+i}>{2026+i}</option>
+                  {years.map(y => (
+                    <option key={y} value={y}>{y}</option>
                   ))}
                 </select>
               </div>
