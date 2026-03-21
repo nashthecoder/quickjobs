@@ -604,7 +604,7 @@
 }
 
 /* FOOTER */
-footer {
+.footer {
   text-align: center;
   padding: 64px 32px;
   border-top: 1px solid #e5e7eb;
@@ -619,7 +619,7 @@ footer {
   margin-bottom: 14px;
 }
 
-footer p {
+.footer p {
   font-size: 0.95rem;
   color: #9ca3af;
 }
@@ -830,7 +830,7 @@ footer p {
     font-size: 1.05rem;
   }
   
-  footer {
+  .footer {
     padding: 40px 20px;
   }
 }
