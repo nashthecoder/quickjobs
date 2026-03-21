@@ -6,6 +6,17 @@ export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
+  const [formData, setFormData] = useState({
+    name: false,
+    email: false,
+    company: false,
+    traction: false,
+    challenge: false
+  });
+
+  const handleInputFocus = (field: string) => {
+    setFormData(prev => ({ ...prev, [field]: true }));
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,6 +44,7 @@ export default function Home() {
       await fetch(url.toString(), { method: 'POST', mode: 'no-cors' });
       setIsSuccess(true);
       form.reset();
+      setFormData({ name: false, email: false, company: false, traction: false, challenge: false });
       setTimeout(() => setIsSuccess(false), 5000);
     } catch {
       setError('Something went wrong. Please try again.');
@@ -44,6 +56,7 @@ export default function Home() {
   return (
     <div style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", background: "#fff", color: "#111", lineHeight: 1.6, minHeight: "100vh" }}>
       <style>{`
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(20px); }
           to   { opacity: 1; transform: translateY(0); }
@@ -52,145 +65,254 @@ export default function Home() {
           from { opacity: 0; transform: translateX(-20px); }
           to   { opacity: 1; transform: translateX(0); }
         }
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.7; }
+        }
         .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-        nav {
-          display: flex; justify-content: space-between; align-items: center;
-          padding: 16px 0 0; margin-bottom: 64px;
+        
+        /* STICKY NAV */
+        .sticky-nav {
+          position: sticky; top: 0; z-index: 100;
+          background: rgba(255,255,255,0.95);
+          backdrop-filter: blur(10px);
+          border-bottom: 1px solid #f3f4f6;
           animation: fadeInUp 0.8s ease-out;
         }
-        .logo { font-size: 1.4rem; font-weight: 700; color: #690937; letter-spacing: -0.5px; }
+        .sticky-nav .wrap {
+          display: flex; justify-content: space-between; align-items: center;
+          padding-top: 12px; padding-bottom: 12px;
+        }
+        .logo { font-size: 1.4rem; font-weight: 700; color: #690937; letter-spacing: -0.5px; display: flex; align-items: center; gap: 12px; }
+        .founder-pic {
+          width: 36px; height: 36px; border-radius: 50%;
+          background: linear-gradient(135deg, #690937, #8b0f47);
+          display: flex; align-items: center; justify-content: center;
+          color: #fff; font-weight: 700; font-size: 0.9rem;
+        }
+        .social-links { display: flex; gap: 12px; margin-left: auto; margin-right: 16px; }
+        .social-links a {
+          width: 32px; height: 32px; border-radius: 50%;
+          background: #f3f4f6; display: flex; align-items: center; justify-content: center;
+          color: #6b7280; transition: all 0.2s; text-decoration: none; font-size: 0.8rem;
+        }
+        .social-links a:hover { background: #690937; color: #fff; transform: translateY(-2px); }
         .nav-cta {
           padding: 10px 24px; background: #690937; color: #fff;
-          border-radius: 6px; font-size: 0.85rem; font-weight: 600;
-          text-decoration: none;
-          transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+          border-radius: 6px; font-size: 0.9rem; font-weight: 600;
+          text-decoration: none; transition: all 0.2s;
         }
         .nav-cta:hover { background: #7a0a42; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(105,9,55,0.25); }
-        .hero { margin-bottom: 80px; animation: fadeInUp 0.8s ease-out; }
+        
+        /* HERO */
+        .hero { 
+          margin-bottom: 80px; animation: fadeInUp 0.8s ease-out;
+          background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+          margin: -20px -20px 80px;
+          padding: 60px 20px 40px;
+          border-radius: 0 0 40px 40px;
+        }
+        .hero .wrap { max-width: 960px; }
         .pill {
-          display: inline-block; background: #f9f9f9; border: 1px solid #e5e7eb;
-          color: #6b7280; font-size: 1rem;
+          display: inline-block; background: #fff; border: 1px solid #e5e7eb;
+          color: #690937; font-size: 0.9rem; font-weight: 600;
           padding: 6px 16px; border-radius: 99px; margin-bottom: 20px;
+          animation: pulse 2s ease-in-out infinite;
         }
         .hero h1 {
-          font-size: clamp(2.2rem, 5vw, 3.8rem);
+          font-size: clamp(2.4rem, 6vw, 4rem);
           font-weight: 700; line-height: 1.15; margin-bottom: 20px;
         }
-        .sub { font-size: 1.2rem; color: #6b7280; max-width: 600px; margin-bottom: 32px; line-height: 1.7; }
+        .hero h1 .highlight { color: #690937; }
+        .hero h1 .action { display: block; font-size: clamp(1.8rem, 4vw, 2.8rem); color: #690937; margin-top: 8px; }
+        .sub { font-size: 1.25rem; color: #4b5563; max-width: 620px; margin-bottom: 32px; line-height: 1.7; }
         .proof-list { list-style: none; margin-bottom: 32px; }
         .proof-list li {
           display: flex; gap: 12px; align-items: flex-start;
-          margin-bottom: 12px; font-size: 1.05rem; color: #6b7280; line-height: 1.5;
+          margin-bottom: 12px; font-size: 1.05rem; color: #4b5563; line-height: 1.5;
           opacity: 0;
         }
         .proof-list li:nth-child(1) { animation: slideIn 0.6s ease-out 0.2s forwards; }
         .proof-list li:nth-child(2) { animation: slideIn 0.6s ease-out 0.4s forwards; }
         .proof-list li:nth-child(3) { animation: slideIn 0.6s ease-out 0.6s forwards; }
         .check {
-          flex-shrink: 0; width: 20px; height: 20px;
+          flex-shrink: 0; width: 22px; height: 22px;
           background: #2d7a3e; border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
-          margin-top: 2px; font-size: 10px; color: #fff; font-weight: 700;
+          margin-top: 2px; font-size: 11px; color: #fff; font-weight: 700;
         }
         .cta {
           display: inline-flex; align-items: center; gap: 8px;
-          padding: 16px 32px; background: #690937; color: #fff;
-          border-radius: 6px; font-size: 1rem; font-weight: 600;
-          text-decoration: none;
-          transition: background 0.2s, transform 0.2s, box-shadow 0.2s; margin-bottom: 12px;
+          padding: 18px 36px; background: #690937; color: #fff;
+          border-radius: 8px; font-size: 1.1rem; font-weight: 600;
+          text-decoration: none; transition: all 0.2s; margin-bottom: 12px;
         }
-        .cta:hover { background: #7a0a42; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(105,9,55,0.3); }
-        .cta-note { font-size: 1rem; color: #9ca3af; display: block; margin-top: 10px; }
-        .section { margin-bottom: 56px; animation: fadeInUp 0.8s ease-out 0.3s both; }
+        .cta:hover { background: #7a0a42; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(105,9,55,0.35); }
+        .cta-note { font-size: 1rem; color: #9ca3af; display: block; margin-top: 12px; }
+        
+        /* SECTIONS */
+        .section { margin-bottom: 64px; animation: fadeInUp 0.8s ease-out 0.3s both; }
         .section-label {
-          font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em;
-          text-transform: uppercase; color: #9ca3af; margin-bottom: 6px;
+          font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+          text-transform: uppercase; color: #690937; margin-bottom: 8px;
         }
-        .section h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 20px; }
+        .section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 24px; color: #111; }
         .divider { border: none; border-top: 1px solid #f3f4f6; margin: 48px 0; }
+        
+        /* STEPS */
         .steps { list-style: none; counter-reset: step; }
         .steps li {
           counter-increment: step;
-          display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px;
+          display: flex; gap: 20px; align-items: flex-start; margin-bottom: 24px;
+          padding: 20px; background: #fafafa; border-radius: 12px; transition: all 0.2s;
         }
+        .steps li:hover { transform: translateX(4px); background: #f3f4f6; }
         .steps li::before {
           content: counter(step);
-          flex-shrink: 0; width: 28px; height: 28px;
-          border-radius: 50%; background: #f3f4f6; border: 1px solid #e5e7eb;
+          flex-shrink: 0; width: 36px; height: 36px;
+          border-radius: 50%; background: #690937; border: none;
           display: flex; align-items: center; justify-content: center;
-          font-size: 0.8rem; font-weight: 600; color: #6b7280; margin-top: 2px;
+          font-size: 1rem; font-weight: 700; color: #fff; margin-top: 2px;
         }
-        .steps li strong { display: block; font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
-        .steps li span { font-size: 1.05rem; color: #6b7280; line-height: 1.55; }
+        .steps li strong { display: block; font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: #111; }
+        .steps li span { font-size: 1.05rem; color: #4b5563; line-height: 1.6; }
+        
+        /* WHO LIST WITH ICONS */
         .who-list { list-style: none; }
         .who-list li {
-          display: flex; gap: 12px; align-items: flex-start;
-          font-size: 1.05rem; color: #6b7280; margin-bottom: 10px; line-height: 1.5;
+          display: flex; gap: 16px; align-items: flex-start;
+          font-size: 1.1rem; color: #374151; margin-bottom: 16px; line-height: 1.5;
+          padding: 16px 20px; background: linear-gradient(135deg, #fafafa, #fff); border-radius: 10px;
+          border: 1px solid #f3f4f6; transition: all 0.2s;
         }
+        .who-list li:hover { border-color: #690937; transform: translateX(4px); }
+        .who-icon {
+          flex-shrink: 0; width: 28px; height: 28px;
+          background: #690937; border-radius: 6px;
+          display: flex; align-items: center; justify-content: center;
+          color: #fff; font-size: 0.8rem;
+        }
+        
+        /* MID-PAGE CTA */
+        .mid-cta {
+          text-align: center; padding: 48px 24px;
+          background: linear-gradient(135deg, #690937, #8b0f47);
+          border-radius: 20px; margin: 48px 0;
+        }
+        .mid-cta h3 { color: #fff; font-size: 1.6rem; margin-bottom: 12px; }
+        .mid-cta p { color: rgba(255,255,255,0.85); font-size: 1.05rem; margin-bottom: 24px; }
+        .mid-cta .cta {
+          background: #fff; color: #690937; margin-bottom: 0;
+        }
+        .mid-cta .cta:hover { background: #f9f9f9; transform: translateY(-3px); }
+        
+        /* PROOF CARDS */
         .proof-cards {
-          display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;
+          display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;
         }
-        @media (max-width: 480px) { .proof-cards { grid-template-columns: 1fr; } }
-        .proof-card { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; }
-        .proof-card .metric { font-size: 2.2rem; font-weight: 700; color: #690937; margin-bottom: 6px; }
-        .proof-card .desc { font-size: 1rem; color: #6b7280; line-height: 1.5; }
+        @media (max-width: 600px) { .proof-cards { grid-template-columns: 1fr; } }
+        .proof-card { 
+          background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 24px;
+          transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .proof-card::before {
+          content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+          background: linear-gradient(90deg, #690937, #8b0f47);
+        }
+        .proof-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+        .proof-card .metric { font-size: 2.4rem; font-weight: 800; color: #690937; margin-bottom: 8px; }
+        .proof-card .desc { font-size: 1rem; color: #4b5563; line-height: 1.6; }
         .quote {
-          border-left: 3px solid #690937; padding: 16px 20px; background: #fafafa; border-radius: 0 8px 8px 0;
+          border-left: 4px solid #690937; padding: 20px 24px; background: #fafafa; border-radius: 0 12px 12px 0;
         }
-        .quote p { font-size: 1.05rem; color: #6b7280; line-height: 1.65; font-style: italic; }
-        .quote .attr { font-size: 0.9rem; color: #9ca3af; margin-top: 8px; font-style: normal; }
-        .form-section { margin-bottom: 64px; animation: fadeInUp 0.8s ease-out 0.3s both; }
+        .quote p { font-size: 1.1rem; color: #374151; line-height: 1.7; font-style: italic; }
+        .quote .attr { font-size: 0.95rem; color: #6b7280; margin-top: 12px; font-style: normal; font-weight: 600; }
+        
+        /* FORM */
+        .form-section { margin-bottom: 80px; animation: fadeInUp 0.8s ease-out 0.3s both; }
         .form-header { text-align: center; margin-bottom: 32px; }
-        .form-header h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; margin-bottom: 12px; }
-        .form-header p { color: #6b7280; max-width: 440px; margin: 0 auto 6px; font-size: 1.05rem; }
-        .form-header .price { font-size: 1rem; color: #9ca3af; }
+        .form-header h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 12px; }
+        .form-header p { color: #4b5563; max-width: 480px; margin: 0 auto 8px; font-size: 1.1rem; }
+        .form-header .price { font-size: 1.05rem; color: #690937; font-weight: 600; }
         .scarcity {
-          background: #fff8f0; border: 1px solid #f5c4b3; border-radius: 8px; padding: 12px 16px;
-          font-size: 1rem; color: #993c1d; margin-bottom: 24px; display: flex; gap: 8px; align-items: center;
+          background: linear-gradient(135deg, #fff8f0, #fff); border: 1px solid #f5c4b3; border-radius: 12px; padding: 16px 20px;
+          font-size: 1rem; color: #993c1d; margin-bottom: 24px; display: flex; gap: 12px; align-items: center; font-weight: 500;
         }
+        .scarcity-icon { font-size: 1.4rem; }
         form {
-          background: #fff; border-radius: 20px; border: 1px solid #e5e7eb;
-          padding: 40px; max-width: 560px; margin: 0 auto;
-          box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+          background: #fff; border-radius: 24px; border: 1px solid #e5e7eb;
+          padding: 48px; max-width: 600px; margin: 0 auto;
+          box-shadow: 0 4px 24px rgba(0,0,0,0.06);
         }
-        @media (max-width: 640px) { form { padding: 24px; } }
-        .field { margin-bottom: 20px; }
-        .field label { display: block; font-size: 1rem; font-weight: 700; color: #111; margin-bottom: 8px; }
+        @media (max-width: 640px) { form { padding: 28px 20px; } }
+        .field { margin-bottom: 24px; }
+        .field label { display: block; font-size: 1rem; font-weight: 700; color: #111; margin-bottom: 10px; }
+        .field label .required { color: #690937; }
         .field input, .field textarea {
-          width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px;
-          font-size: 1rem; font-family: inherit;
-          transition: border-color 0.2s, box-shadow 0.2s; outline: none; background: #fff; color: #111;
+          width: 100%; padding: 14px 18px; border: 2px solid #e5e7eb; border-radius: 10px;
+          font-size: 1.05rem; font-family: inherit;
+          transition: all 0.2s; outline: none; background: #fff; color: #111;
         }
         .field input:focus, .field textarea:focus {
-          border-color: #690937; box-shadow: 0 0 0 3px rgba(105,9,55,0.12);
+          border-color: #690937; box-shadow: 0 0 0 4px rgba(105,9,55,0.1);
         }
-        .field textarea { resize: none; }
+        .field input.success, .field textarea.success {
+          border-color: #2d7a3e; background: #f0fdf4;
+        }
+        .field textarea { resize: none; min-height: 120px; }
         .submit-btn {
-          width: 100%; padding: 14px; background: #690937; color: #fff;
-          border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; font-family: inherit;
-          cursor: pointer; margin-top: 8px;
-          transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+          width: 100%; padding: 16px; background: #690937; color: #fff;
+          border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; font-family: inherit;
+          cursor: pointer; margin-top: 8px; transition: all 0.2s;
         }
-        .submit-btn:hover { background: #7a0a42; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(105,9,55,0.3); }
+        .submit-btn:hover { background: #7a0a42; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(105,9,55,0.3); }
         .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        .form-note { text-align: center; font-size: 1rem; color: #9ca3af; margin-top: 12px; }
+        .form-note { text-align: center; font-size: 0.95rem; color: #9ca3af; margin-top: 16px; }
+        
+        /* FOOTER */
         footer {
-          text-align: center; padding: 40px 20px;
-          border-top: 1px solid #e5e7eb; margin-top: 64px;
+          text-align: center; padding: 48px 20px;
+          border-top: 1px solid #e5e7eb; margin-top: 80px;
+          background: #fafafa;
         }
-        footer .brand { font-size: 1.2rem; font-weight: 700; color: #690937; margin-bottom: 8px; }
-        footer p { font-size: 0.825rem; color: #9ca3af; }
+        footer .brand { font-size: 1.3rem; font-weight: 700; color: #690937; margin-bottom: 12px; }
+        footer p { font-size: 0.9rem; color: #9ca3af; }
+        footer .social { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+        footer .social a {
+          width: 36px; height: 36px; border-radius: 50%;
+          background: #e5e7eb; display: flex; align-items: center; justify-content: center;
+          color: #6b7280; transition: all 0.2s; text-decoration: none;
+        }
+        footer .social a:hover { background: #690937; color: #fff; }
       `}</style>
 
-      <div className="wrap">
-        <nav>
-          <span className="logo">Tich Labs</span>
+      {/* STICKY NAV */}
+      <div className="sticky-nav">
+        <div className="wrap">
+          <div className="logo">
+            <div className="founder-pic" aria-label="Tich">T</div>
+            <span>Tich Labs</span>
+          </div>
+          <div className="social-links">
+            <a href="https://linkedin.com/in/nashthecoder" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              in
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+              X
+            </a>
+          </div>
           <a href="#form" className="nav-cta">Apply Now</a>
-        </nav>
+        </div>
+      </div>
 
-        <section className="hero">
+      <div className="hero">
+        <div className="wrap">
           <div className="pill">Open for 3–5 products · Next 2 weeks only</div>
-          <h1>You built it. Users sign up. Then nothing.</h1>
+          <h1>
+            You built it. Users sign up.{' '}
+            <span className="highlight">Then nothing.</span>
+            <span className="action">Let&apos;s fix that.</span>
+          </h1>
           <p className="sub">
             I help early-stage founders figure out exactly where users drop off — and ship the fixes together in 3–5 days. Not a report. Real changes, real fast.
           </p>
@@ -198,7 +320,7 @@ export default function Home() {
           <ul className="proof-list">
             <li>
               <span className="check">✓</span>
-              Built a rapid prototype for NairobiTalks with World Bank &amp; Nairobi County in 1.5 days — grounded in stakeholder interviews and and solving user pain points.
+              Built a rapid prototype for NairobiTalks with World Bank &amp; Nairobi County in 1.5 days — grounded in stakeholder interviews and solving user pain points
             </li>
             <li>
               <span className="check">✓</span>
@@ -212,8 +334,10 @@ export default function Home() {
 
           <a href="#form" className="cta">Start your sprint →</a>
           <span className="cta-note">Typical investment: $250–$400 · Limited to 3–5 products this fortnight</span>
-        </section>
+        </div>
+      </div>
 
+      <div className="wrap">
         <div className="section">
           <div className="section-label">What you get</div>
           <h2>In 3–5 days, we ship this together</h2>
@@ -245,16 +369,35 @@ export default function Home() {
           </ol>
         </div>
 
+        {/* MID-PAGE CTA */}
+        <div className="mid-cta">
+          <h3>Ready to find out what&apos;s breaking your product?</h3>
+          <p>Let&apos;s talk. Takes 2 minutes.</p>
+          <a href="#form" className="cta">Apply Now →</a>
+        </div>
+
         <hr className="divider" />
 
         <div className="section">
           <div className="section-label">Who this is for</div>
           <h2>This works best if you&apos;re here</h2>
           <ul className="who-list">
-            <li><span className="check">✓</span> You&apos;ve launched and have active users</li>
-            <li><span className="check">✓</span> Something feels stuck — low return visits, messy onboarding, unclear value</li>
-            <li><span className="check">✓</span> You want fast answers, not a 6-week consulting project</li>
-            <li><span className="check">✓</span> You&apos;re building a SaaS, marketplace, civic platform, or mobile app</li>
+            <li>
+              <div className="who-icon">✓</div>
+              You&apos;ve launched and have active users
+            </li>
+            <li>
+              <div className="who-icon">✓</div>
+              Something feels stuck — low return visits, messy onboarding, unclear value
+            </li>
+            <li>
+              <div className="who-icon">✓</div>
+              You want fast answers, not a 6-week consulting project
+            </li>
+            <li>
+              <div className="who-icon">✓</div>
+              You&apos;re building a SaaS, marketplace, civic platform, or mobile app
+            </li>
           </ul>
         </div>
 
@@ -288,44 +431,88 @@ export default function Home() {
             <p className="price">Typical sprint range: $250–$400 depending on scope</p>
           </div>
 
-          <form onSubmit={handleSubmit}>
-            <div className="scarcity">⏳ 3–5 spots available over the next 2 weeks</div>
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="scarcity">
+              <span className="scarcity-icon">⏳</span>
+              <span>3–5 spots available over the next 2 weeks — don&apos;t wait</span>
+            </div>
 
             {isSuccess && (
-              <div style={{ marginBottom: 20, padding: 16, background: "#f0fdf4", borderLeft: "4px solid #2d7a3e", borderRadius: 8, color: "#166534", fontWeight: 600 }}>
+              <div style={{ marginBottom: 24, padding: 20, background: "#f0fdf4", borderLeft: "4px solid #2d7a3e", borderRadius: 12, color: "#166534", fontWeight: 700, fontSize: "1.05rem" }}>
                 ✓ Got it! I&apos;ll reach out within 24 hours.
               </div>
             )}
 
             {error && (
-              <div style={{ marginBottom: 20, padding: 16, background: "#fef2f2", borderLeft: "4px solid #ef4444", borderRadius: 8, color: "#991b1b", fontWeight: 600 }}>
+              <div style={{ marginBottom: 24, padding: 20, background: "#fef2f2", borderLeft: "4px solid #ef4444", borderRadius: 12, color: "#991b1b", fontWeight: 700, fontSize: "1.05rem" }}>
                 ✗ Something went wrong. Please try again.
               </div>
             )}
 
             <div className="field">
-              <label htmlFor="name">Your Name *</label>
-              <input type="text" id="name" name="name" placeholder="John Doe" required />
+              <label htmlFor="name">Your Name <span className="required">*</span></label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="John Doe"
+                required
+                onFocus={() => handleInputFocus('name')}
+                className={formData.name ? 'success' : ''}
+                aria-describedby="name-hint"
+              />
             </div>
             <div className="field">
-              <label htmlFor="email">Email Address *</label>
-              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+              <label htmlFor="email">Email Address <span className="required">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="john@example.com"
+                required
+                onFocus={() => handleInputFocus('email')}
+                className={formData.email ? 'success' : ''}
+              />
             </div>
             <div className="field">
-              <label htmlFor="company">What&apos;s your product called? *</label>
-              <input type="text" id="company" name="company" placeholder="e.g., SaaS tool, marketplace, mobile app" required />
+              <label htmlFor="company">What&apos;s your product called? <span className="required">*</span></label>
+              <input
+                type="text"
+                id="company"
+                name="company"
+                placeholder="e.g., SaaS tool, marketplace, mobile app"
+                required
+                onFocus={() => handleInputFocus('company')}
+                className={formData.company ? 'success' : ''}
+              />
             </div>
             <div className="field">
-              <label htmlFor="traction">How many users do you have right now? *</label>
-              <input type="text" id="traction" name="traction" placeholder="e.g., 50 users, 200 signups, early stage" required />
+              <label htmlFor="traction">How many users do you have right now? <span className="required">*</span></label>
+              <input
+                type="text"
+                id="traction"
+                name="traction"
+                placeholder="e.g., 50 users, 200 signups, early stage"
+                required
+                onFocus={() => handleInputFocus('traction')}
+                className={formData.traction ? 'success' : ''}
+              />
             </div>
             <div className="field">
-              <label htmlFor="challenge">What feels broken or stuck? *</label>
-              <textarea id="challenge" name="challenge" rows={4} placeholder="e.g., Users sign up but don&apos;t return, unclear onboarding, low engagement" required />
+              <label htmlFor="challenge">What feels broken or stuck? <span className="required">*</span></label>
+              <textarea
+                id="challenge"
+                name="challenge"
+                rows={4}
+                placeholder="e.g., Users sign up but don&apos;t return, unclear onboarding, low engagement"
+                required
+                onFocus={() => handleInputFocus('challenge')}
+                className={formData.challenge ? 'success' : ''}
+              />
             </div>
 
-            <button type="submit" className="submit-btn" disabled={isSubmitting}>
-              {isSubmitting ? 'Submitting...' : 'Apply for a 3–5 Day Sprint'}
+            <button type="submit" className="submit-btn" disabled={isSubmitting} aria-busy={isSubmitting}>
+              {isSubmitting ? 'Submitting...' : 'Apply for a 3–5 Day Sprint →'}
             </button>
             <p className="form-note">Takes 2–3 minutes. No spam. No BS.</p>
           </form>
@@ -335,6 +522,10 @@ export default function Home() {
       <footer>
         <div className="brand">Tich Labs</div>
         <p>&copy; 2026 Tich Labs. All rights reserved.</p>
+        <div className="social">
+          <a href="https://linkedin.com/in/nashthecoder" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">X</a>
+        </div>
       </footer>
     </div>
   );
