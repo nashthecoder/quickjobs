@@ -465,6 +465,18 @@
   line-height: 1.65;
 }
 
+.case-link {
+  color: #690937;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.case-link:hover {
+  color: #8b0f47;
+  text-decoration: underline;
+}
+
 .quote {
   border-left: 5px solid #690937;
   padding: 24px 28px;

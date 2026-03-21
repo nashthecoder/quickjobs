@@ -217,11 +217,11 @@ export default function Home() {
           <div className={styles['proof-cards']}>
             <div className={styles['proof-card']}>
               <div className={styles.metric}>1.5 days</div>
-              <div className={styles.desc}>Prototype for NairobiTalks — built from stakeholder validation, designed for low-literacy and low-bandwidth users</div>
+              <div className={styles.desc}>Prototype for <a href="https://mamatechafrica.github.io/NairobiTalks-NCG/" target="_blank" rel="noopener noreferrer" className={styles['case-link']}>NairobiTalks</a> — built from stakeholder validation, designed for low-literacy and low-bandwidth users</div>
             </div>
             <div className={styles['proof-card']}>
               <div className={styles.metric}>2 products</div>
-              <div className={styles.desc}>Product and UX lead at Njiapanda and AskRafikey — design, decisions, and direction across web and mobile</div>
+              <div className={styles.desc}>Product and UX lead at <a href="https://tich-labs.github.io/njiapanda-case-study/" target="_blank" rel="noopener noreferrer" className={styles['case-link']}>Njiapanda</a> and <a href="https://rafikey-portfolio.lovable.app/" target="_blank" rel="noopener noreferrer" className={styles['case-link']}>AskRafikey</a> — design, decisions, and direction across web and mobile</div>
             </div>
           </div>
           <div className={styles.quote}>
