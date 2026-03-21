@@ -7,7 +7,15 @@ export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
-  const [focusedFields, setFocusedFields] = useState<Record<string, boolean>>({});
+  const [focusedFields, setFocusedFields] = useState<Record<string, boolean>>({
+    name: false,
+    email: false,
+    company: false,
+    traction: false,
+    timeline: false,
+    budget: false,
+    challenge: false
+  });
 
   const handleInputFocus = (field: string) => {
     setFocusedFields(prev => ({ ...prev, [field]: true }));
@@ -26,9 +34,9 @@ export default function Home() {
         email: (form.elements.namedItem('email') as HTMLInputElement).value,
         company: (form.elements.namedItem('company') as HTMLInputElement).value,
         traction: (form.elements.namedItem('traction') as HTMLInputElement).value,
+        timeline: (form.elements.namedItem('timeline') as HTMLInputElement).value || 'Not specified',
+        budget: (form.elements.namedItem('budget') as HTMLInputElement).value || 'Not specified',
         challenge: (form.elements.namedItem('challenge') as HTMLTextAreaElement).value,
-        timeline: 'Not specified',
-        budget: 'Not specified',
         source: 'Tich Labs Landing Page',
         timestamp: new Date().toLocaleString()
       };
@@ -39,7 +47,15 @@ export default function Home() {
       await fetch(url.toString(), { method: 'POST', mode: 'no-cors' });
       setIsSuccess(true);
       form.reset();
-      setFocusedFields({});
+      setFocusedFields({
+        name: false,
+        email: false,
+        company: false,
+        traction: false,
+        timeline: false,
+        budget: false,
+        challenge: false
+      });
       setTimeout(() => setIsSuccess(false), 5000);
     } catch {
       setError('Something went wrong. Please try again.');
@@ -270,6 +286,27 @@ export default function Home() {
                 required
                 onFocus={() => handleInputFocus('traction')}
                 className={focusedFields.traction ? styles['input-success'] : ''}
+              />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="timeline">When do you want to start?</label>
+              <input
+                type="date"
+                id="timeline"
+                name="timeline"
+                onFocus={() => handleInputFocus('timeline')}
+                className={focusedFields.timeline ? styles['input-success'] : ''}
+              />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="budget">Estimated Budget</label>
+              <input
+                type="text"
+                id="budget"
+                name="budget"
+                placeholder="e.g., $250-400"
+                onFocus={() => handleInputFocus('budget')}
+                className={focusedFields.budget ? styles['input-success'] : ''}
               />
             </div>
             <div className={styles.field}>
