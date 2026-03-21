@@ -216,12 +216,23 @@ export default function Home() {
           <h2>Where I&apos;ve done this before</h2>
           <div className={styles['proof-cards']}>
             <div className={styles['proof-card']}>
+              <div className={styles['case-study-header']}>
+                <span className={styles['case-study-label']}>Case Study</span>
+                <a href="https://mamatechafrica.github.io/NairobiTalks-NCG/" target="_blank" rel="noopener noreferrer" className={styles['case-pill']}>NairobiTalks →</a>
+              </div>
               <div className={styles.metric}>1.5 days</div>
-              <div className={styles.desc}>Prototype for <a href="https://mamatechafrica.github.io/NairobiTalks-NCG/" target="_blank" rel="noopener noreferrer" className={styles['case-link']}>NairobiTalks</a> — built from stakeholder validation, designed for low-literacy and low-bandwidth users</div>
+              <div className={styles.desc}>Built from stakeholder validation, designed for low-literacy and low-bandwidth users</div>
             </div>
             <div className={styles['proof-card']}>
+              <div className={styles['case-study-header']}>
+                <span className={styles['case-study-label']}>Case Studies</span>
+                <div className={styles['case-pills']}>
+                  <a href="https://tich-labs.github.io/njiapanda-case-study/" target="_blank" rel="noopener noreferrer" className={styles['case-pill']}>Njiapanda</a>
+                  <a href="https://rafikey-portfolio.lovable.app/" target="_blank" rel="noopener noreferrer" className={styles['case-pill']}>AskRafikey</a>
+                </div>
+              </div>
               <div className={styles.metric}>2 products</div>
-              <div className={styles.desc}>Product and UX lead at <a href="https://tich-labs.github.io/njiapanda-case-study/" target="_blank" rel="noopener noreferrer" className={styles['case-link']}>Njiapanda</a> and <a href="https://rafikey-portfolio.lovable.app/" target="_blank" rel="noopener noreferrer" className={styles['case-link']}>AskRafikey</a> — design, decisions, and direction across web and mobile</div>
+              <div className={styles.desc}>Product and UX lead — design, decisions, and direction across web and mobile</div>
             </div>
           </div>
           <div className={styles.quote}>
