@@ -566,6 +566,30 @@
   color-scheme: light;
 }
 
+.date-select-group {
+  display: flex;
+  gap: 12px;
+}
+
+.date-select {
+  flex: 1;
+  padding: 16px 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.date-select:focus {
+  border-color: #690937;
+  box-shadow: 0 0 0 4px rgba(105,9,55,0.1);
+}
+
 .field input,
 .field textarea {
   width: 100%;

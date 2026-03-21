@@ -29,12 +29,17 @@ export default function Home() {
 
     try {
       const form = e.currentTarget;
+      const day = (form.elements.namedItem('day') as HTMLSelectElement).value;
+      const month = (form.elements.namedItem('month') as HTMLSelectElement).value;
+      const year = (form.elements.namedItem('year') as HTMLSelectElement).value;
+      const timelineValue = day && month && year ? `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}` : 'Not specified';
+
       const data = {
         name: (form.elements.namedItem('name') as HTMLInputElement).value,
         email: (form.elements.namedItem('email') as HTMLInputElement).value,
         company: (form.elements.namedItem('company') as HTMLInputElement).value,
         traction: (form.elements.namedItem('traction') as HTMLInputElement).value,
-        timeline: (form.elements.namedItem('timeline') as HTMLInputElement).value || 'Not specified',
+        timeline: timelineValue,
         budget: (form.elements.namedItem('budget') as HTMLInputElement).value || 'Not specified',
         challenge: (form.elements.namedItem('challenge') as HTMLTextAreaElement).value,
         source: 'Tich Labs Landing Page',
@@ -289,14 +294,39 @@ export default function Home() {
               />
             </div>
             <div className={styles.field}>
-              <label htmlFor="timeline">When do you want to start?</label>
-              <input
-                type="date"
-                id="timeline"
-                name="timeline"
-                onFocus={() => handleInputFocus('timeline')}
-                className={focusedFields.timeline ? styles['input-success'] : ''}
-              />
+              <label>When do you want to start?</label>
+              <div className={styles['date-select-group']}>
+                <select 
+                  name="day" 
+                  className={styles['date-select']}
+                  onFocus={() => handleInputFocus('timeline')}
+                >
+                  <option value="">Day</option>
+                  {[...Array(31)].map((_, i) => (
+                    <option key={i+1} value={i+1}>{i+1}</option>
+                  ))}
+                </select>
+                <select 
+                  name="month" 
+                  className={styles['date-select']}
+                  onFocus={() => handleInputFocus('timeline')}
+                >
+                  <option value="">Month</option>
+                  {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m, i) => (
+                    <option key={m} value={i+1}>{m}</option>
+                  ))}
+                </select>
+                <select 
+                  name="year" 
+                  className={styles['date-select']}
+                  onFocus={() => handleInputFocus('timeline')}
+                >
+                  <option value="">Year</option>
+                  {[...Array(5)].map((_, i) => (
+                    <option key={2026+i} value={2026+i}>{2026+i}</option>
+                  ))}
+                </select>
+              </div>
             </div>
             <div className={styles.field}>
               <label htmlFor="budget">Estimated Budget</label>
