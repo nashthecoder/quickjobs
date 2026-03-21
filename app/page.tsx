@@ -307,10 +307,10 @@ export default function Home() {
             <img src="/images/tichlabs.png" alt="Tich Labs" className="brand-logo" />
           </div>
           <div className="social-links">
-            <a href="https://linkedin.com/in/nashthecoder" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/naijeriatoweett/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               in
             </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <a href="https://x.com/NaijeriaToweett" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
               X
             </a>
           </div>
@@ -543,8 +543,8 @@ export default function Home() {
         <div className="brand">Tich Labs</div>
         <p>&copy; 2026 Tich Labs. All rights reserved.</p>
         <div className="social">
-          <a href="https://linkedin.com/in/nashthecoder" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">X</a>
+          <a href="https://www.linkedin.com/in/naijeriatoweett/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+          <a href="https://x.com/NaijeriaToweett" target="_blank" rel="noopener noreferrer" aria-label="Twitter">X</a>
         </div>
       </footer>
     </div>
