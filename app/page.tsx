@@ -86,9 +86,8 @@ export default function Home() {
         .logo { font-size: 1.4rem; font-weight: 700; color: #690937; letter-spacing: -0.5px; display: flex; align-items: center; gap: 12px; }
         .founder-pic {
           width: 36px; height: 36px; border-radius: 50%;
-          background: linear-gradient(135deg, #690937, #8b0f47);
-          display: flex; align-items: center; justify-content: center;
-          color: #fff; font-weight: 700; font-size: 0.9rem;
+          object-fit: cover; border: 2px solid #fff;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
         .social-links { display: flex; gap: 12px; margin-left: auto; margin-right: 16px; }
         .social-links a {
@@ -290,7 +289,7 @@ export default function Home() {
       <div className="sticky-nav">
         <div className="wrap">
           <div className="logo">
-            <div className="founder-pic" aria-label="Tich">T</div>
+            <img src="/images/Naijeria.JPG" alt="Founder" className="founder-pic" />
             <span>Tich Labs</span>
           </div>
           <div className="social-links">
