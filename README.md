@@ -1,6 +1,6 @@
-# 🚀 Product Traction Sprint Intake API
+# 🚀 QuickJobs API
 
-This repository contains a lightweight Google Apps Script backend to receive form submissions, store them in Google Sheets, and send email notifications for new Product Traction Sprint requests.
+A lightweight Google Apps Script backend to receive form submissions, store them in Google Sheets, and send email notifications for new Product Traction Sprint requests.
 
 ---
 
