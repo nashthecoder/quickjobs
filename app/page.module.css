@@ -101,6 +101,21 @@
   box-shadow: 0 6px 20px rgba(105,9,55,0.3);
 }
 
+.nav-success-msg {
+  padding: 12px 20px;
+  background: #d4edda;
+  color: #155724;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .sticky-nav .wrap {
   display: flex;
   align-items: center;
@@ -645,7 +660,8 @@
 }
 
 .field input,
-.field textarea {
+.field textarea,
+.field select {
   width: 100%;
   padding: 16px 20px;
   border: 2px solid #e5e7eb;
@@ -661,7 +677,8 @@
 }
 
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
   border-color: #690937;
   box-shadow: 0 0 0 4px rgba(105,9,55,0.1);
 }

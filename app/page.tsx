@@ -27,6 +27,7 @@ export default function Home() {
     traction: false,
     timeline: false,
     budget: false,
+    source: false,
     challenge: false
   });
 
@@ -55,16 +56,15 @@ export default function Home() {
         timeline: timelineValue,
         budget: (form.elements.namedItem('budget') as HTMLInputElement).value || 'Not specified',
         challenge: (form.elements.namedItem('challenge') as HTMLTextAreaElement).value,
-        source: 'Tich Labs Landing Page',
+        source: (form.elements.namedItem('source') as HTMLSelectElement).value || 'Direct',
         timestamp: new Date().toLocaleString()
       };
 
       const url = new URL('https://script.google.com/macros/s/AKfycbxf4xDZ3qvXANn3By246PCj6SudRQumTtJ-lOPqSnzg1r5rIASiIg9MeA_Zi3-aFrEEUw/exec');
       Object.keys(data).forEach(k => url.searchParams.append(k, data[k as keyof typeof data]));
 
-      await fetch(url.toString(), { method: 'POST', mode: 'no-cors' });
+      await fetch(url.toString(), { mode: 'no-cors' });
       setIsSuccess(true);
-      form.reset();
       setFocusedFields({
         name: false,
         email: false,
@@ -72,8 +72,13 @@ export default function Home() {
         traction: false,
         timeline: false,
         budget: false,
+        source: false,
         challenge: false
       });
+      setTimeout(() => {
+        form.reset();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 100);
       setTimeout(() => setIsSuccess(false), 5000);
     } catch {
       setError('Something went wrong. Please try again.');
@@ -98,7 +103,12 @@ export default function Home() {
               X
             </a>
           </div>
-          <a href="#form" className={styles['nav-cta']}>Apply Now</a>
+          {isSuccess && (
+            <div className={styles['nav-success-msg']}>
+              ✓ Thanks! I&apos;ll get in touch soon.
+            </div>
+          )}
+          {!isSuccess && <a href="#form" className={styles['nav-cta']}>Apply Now</a>}
         </div>
       </div>
 
@@ -257,12 +267,6 @@ export default function Home() {
               <span>3–5 spots available over the next 2 weeks — don&apos;t wait</span>
             </div>
 
-            {isSuccess && (
-              <div className={styles['success-msg']}>
-                ✓ Got it! I&apos;ll reach out within 24 hours.
-              </div>
-            )}
-
             {error && (
               <div className={styles['error-msg']}>
                 ✗ Something went wrong. Please try again.
@@ -365,6 +369,22 @@ export default function Home() {
                 onFocus={() => handleInputFocus('budget')}
                 className={focusedFields.budget ? styles['input-success'] : ''}
               />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="source">How did you find me?</label>
+              <select
+                id="source"
+                name="source"
+                onFocus={() => handleInputFocus('source')}
+                className={focusedFields.source ? styles['input-success'] : ''}
+              >
+                <option value="Direct message">Direct message</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Twitter/X">Twitter/X</option>
+                <option value="Google search">Google search</option>
+                <option value="Referral">Referral</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
             <div className={styles.field}>
               <label htmlFor="challenge">What feels broken or stuck? <span className={styles.required}>*</span></label>
